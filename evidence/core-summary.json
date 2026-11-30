@@ -1,0 +1,27 @@
+{
+  "project": "Fool Me Once",
+  "model": {
+    "id": "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
+    "bytes": 67581197,
+    "fetched": true
+  },
+  "kill_test": {
+    "passed": true,
+    "metric": "Binary sentiment accuracy on all 3,000 UCI Sentiment Labelled Sentences (0–1)",
+    "with_ai": 0.9253333333333333,
+    "without_ai": 0.6993333333333334,
+    "detail": "DistilBERT got 2,776/3,000 right and the VADER sign-count baseline got 2,098/3,000 right (+22.60 percentage points). Pass requires strictly higher accuracy. Challenge error rates were 1.67% (10/600) for negation, 17.71% (31/175) for sarcasm, and 30.83% (185/600) for word order."
+  },
+  "browser_seconds": {
+    "first": 4.743,
+    "second": 0.363
+  },
+  "limits": [
+    "UCI reviews are balanced and selected for clear polarity. Potential IMDb text overlap with SST-2 training data is unknown.",
+    "The comparison uses a simple VADER word-vote baseline with positive tie-breaking.",
+    "CheckList negation covers two negative-gold templates. Word order covers two-word swaps between past and current opinion.",
+    "BESSTIE sarcasm rows contain 4 positive and 171 negative gold sentiments. The classifier sees the text alone.",
+    "Browser timing is one cold and one warm round on Chromium 156.0.8078.4, Intel N100, single-threaded WASM, and local HTTP.",
+    "The leave-one-word-out scores measure responses to deletion. Custom game labels are supplied by the player."
+  ]
+}

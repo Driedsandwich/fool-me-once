@@ -1,0 +1,38 @@
+{
+  "project": "Fool Me Once",
+  "repo_name": "fool-me-once",
+  "palette": "blue-amber",
+  "max_file_bytes": 67581197,
+  "total_bytes": 91707078,
+  "files_over_100mb": [],
+  "screens": [
+    "screens/desktop-initial.png",
+    "screens/desktop-result.png",
+    "screens/mobile-initial.png",
+    "screens/mobile-result.png"
+  ],
+  "commands": [
+    {
+      "cmd": "npm ci --ignore-scripts --no-audit --no-fund --cache ../npm-cache",
+      "rc": 0
+    },
+    {
+      "cmd": "npm run build",
+      "rc": 0
+    },
+    {
+      "cmd": "npm run --silent verify:ui -- \"$site\"",
+      "rc": 0
+    },
+    {
+      "cmd": "file screens/*.png",
+      "rc": 0
+    }
+  ],
+  "limits": [
+    "Chromium 156.0.8078.4 verification used a local /fool-me-once/ mount at 1440 × 900 and 390 × 844. Live GitHub Pages, physical phones, other browsers, spoken screen-reader output, and real mobile loading times were outside the checks.",
+    "The release verified the published UI example. The full benchmark and cold/warm timings are historical measurements from the previous core.",
+    "Contrast was sampled in the initial, draft, result, and selected-word states, with additional palette pairs for text on the darkest tile, focus indicators, and controls.",
+    "total_bytes is the sum of logical file sizes, including summary.json. The per-file check uses the requested 100,000,000-byte threshold."
+  ]
+}

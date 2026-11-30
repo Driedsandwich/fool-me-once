@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Negation",
+    "id": "simple negations: negative:5145",
+    "text": "I would never say I enjoy this crew.",
+    "label": 0,
+    "source": "CheckList",
+    "expectedMiss": true
+  },
+  {
+    "name": "Sarcasm",
+    "id": "en_UK:validation:274",
+    "text": "Looks like we got a genius over here",
+    "label": 0,
+    "source": "BESSTIE",
+    "expectedMiss": true
+  },
+  {
+    "name": "Word order A",
+    "id": "used to, but now:6466",
+    "text": "In the past I would recommend this airline, even though now I despise it.",
+    "label": 0,
+    "source": "CheckList",
+    "expectedMiss": true
+  },
+  {
+    "name": "Word order B",
+    "id": "used to, but now:2466",
+    "text": "In the past I would despise this airline, even though now I recommend it.",
+    "label": 1,
+    "source": "CheckList",
+    "expectedMiss": false
+  }
+]

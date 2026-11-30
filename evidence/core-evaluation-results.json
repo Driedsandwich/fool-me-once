@@ -1,0 +1,129 @@
+{
+  "chromium": "156.0.8078.4",
+  "reviews": {
+    "count": 3000,
+    "positiveGold": 1500,
+    "correctAI": 2776,
+    "correctBaseline": 2098,
+    "accuracyAI": 0.9253333333333333,
+    "accuracyBaseline": 0.6993333333333334,
+    "errorsAI": 224,
+    "errorRateAI": 0.07466666666666667,
+    "byDomain": {
+      "amazon": {
+        "count": 1000,
+        "positiveGold": 500,
+        "correctAI": 926,
+        "correctBaseline": 705,
+        "accuracyAI": 0.926,
+        "accuracyBaseline": 0.705,
+        "errorsAI": 74,
+        "errorRateAI": 0.074
+      },
+      "imdb": {
+        "count": 1000,
+        "positiveGold": 500,
+        "correctAI": 929,
+        "correctBaseline": 727,
+        "accuracyAI": 0.929,
+        "accuracyBaseline": 0.727,
+        "errorsAI": 71,
+        "errorRateAI": 0.071
+      },
+      "yelp": {
+        "count": 1000,
+        "positiveGold": 500,
+        "correctAI": 921,
+        "correctBaseline": 666,
+        "accuracyAI": 0.921,
+        "accuracyBaseline": 0.666,
+        "errorsAI": 79,
+        "errorRateAI": 0.079
+      }
+    }
+  },
+  "negation": {
+    "count": 600,
+    "positiveGold": 0,
+    "correctAI": 590,
+    "correctBaseline": 0,
+    "accuracyAI": 0.9833333333333333,
+    "accuracyBaseline": 0,
+    "errorsAI": 10,
+    "errorRateAI": 0.016666666666666666,
+    "simple": {
+      "count": 300,
+      "positiveGold": 0,
+      "correctAI": 290,
+      "correctBaseline": 0,
+      "accuracyAI": 0.9666666666666667,
+      "accuracyBaseline": 0,
+      "errorsAI": 10,
+      "errorRateAI": 0.03333333333333333
+    },
+    "acrossClauses": {
+      "count": 300,
+      "positiveGold": 0,
+      "correctAI": 300,
+      "correctBaseline": 0,
+      "accuracyAI": 1,
+      "accuracyBaseline": 0,
+      "errorsAI": 0,
+      "errorRateAI": 0
+    }
+  },
+  "wordOrder": {
+    "count": 600,
+    "positiveGold": 300,
+    "correctAI": 415,
+    "correctBaseline": 300,
+    "accuracyAI": 0.6916666666666667,
+    "accuracyBaseline": 0.5,
+    "errorsAI": 185,
+    "errorRateAI": 0.30833333333333335,
+    "pairs": 300,
+    "bothCorrect": 163,
+    "samePrediction": 89
+  },
+  "sarcasm": {
+    "count": 175,
+    "positiveGold": 4,
+    "correctAI": 144,
+    "correctBaseline": 60,
+    "accuracyAI": 0.8228571428571428,
+    "accuracyBaseline": 0.34285714285714286,
+    "errorsAI": 31,
+    "errorRateAI": 0.17714285714285713,
+    "positiveGoldMetrics": {
+      "count": 4,
+      "positiveGold": 4,
+      "correctAI": 3,
+      "correctBaseline": 4,
+      "accuracyAI": 0.75,
+      "accuracyBaseline": 1,
+      "errorsAI": 1,
+      "errorRateAI": 0.25
+    },
+    "negativeGoldMetrics": {
+      "count": 171,
+      "positiveGold": 0,
+      "correctAI": 141,
+      "correctBaseline": 56,
+      "accuracyAI": 0.8245614035087719,
+      "accuracyBaseline": 0.32748538011695905,
+      "errorsAI": 30,
+      "errorRateAI": 0.17543859649122806
+    },
+    "matchedNonSarcasticErrorRateAI": 0.11976832691062597
+  },
+  "nonSarcastic": {
+    "count": 1036,
+    "positiveGold": 597,
+    "correctAI": 870,
+    "correctBaseline": 737,
+    "accuracyAI": 0.8397683397683398,
+    "accuracyBaseline": 0.7113899613899614,
+    "errorsAI": 166,
+    "errorRateAI": 0.16023166023166024
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "chromium": "156.0.8078.4",
+  "prefix": "/fool-me-once/",
+  "keyboardOnly": true,
+  "views": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "comparisonBottom": 872.0625,
+      "initialContrast": {
+        "count": 29,
+        "minimum": {
+          "text": "Words appear here as you type.",
+          "ratio": 5.8602473796853545
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "draftContrast": {
+        "count": 36,
+        "minimum": {
+          "text": "Runs in your browser. No sign-up, no key — your data never leaves your device.",
+          "ratio": 6.725676037102257
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "resultContrast": {
+        "count": 46,
+        "minimum": {
+          "text": "say",
+          "ratio": 5.968229795496497
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "selectedContrast": {
+        "count": 47,
+        "minimum": {
+          "text": "Runs in your browser. No sign-up, no key — your data never leaves your device.",
+          "ratio": 6.725676037102257
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "assetRefs": [
+        "./assets/index-CKJ9lqci.js",
+        "./assets/index-D28QhAQm.css",
+        "./notices/examples.txt"
+      ],
+      "requests": [
+        "./",
+        "assets/index-CKJ9lqci.js",
+        "assets/index-D28QhAQm.css",
+        "assets/sentiment.worker-CMHihofu.js",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/tokenizer.json",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/tokenizer_config.json",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/config.json",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/onnx/model_quantized.onnx",
+        "assets/ort-wasm-simd-threaded.jsep-B0TxsgQ-.mjs",
+        "assets/ort-wasm-simd-threaded.jsep-B0T3yYHD.wasm",
+        "notices/examples.txt"
+      ],
+      "modelRequests": 1,
+      "sentTextOrExternalRequests": 0
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "comparisonBottom": 842.015625,
+      "initialContrast": {
+        "count": 29,
+        "minimum": {
+          "text": "Words appear here as you type.",
+          "ratio": 5.8602473796853545
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "draftContrast": {
+        "count": 36,
+        "minimum": {
+          "text": "Runs in your browser. No sign-up, no key — your data never leaves your device.",
+          "ratio": 6.725676037102257
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "resultContrast": {
+        "count": 46,
+        "minimum": {
+          "text": "say",
+          "ratio": 5.968229795496497
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "selectedContrast": {
+        "count": 47,
+        "minimum": {
+          "text": "Runs in your browser. No sign-up, no key — your data never leaves your device.",
+          "ratio": 6.725676037102257
+        },
+        "darkestTileText": 5.665158472802039,
+        "nonText": [
+          {
+            "element": "Focus outline against darkest word tile",
+            "ratio": 3.6496499046171444
+          },
+          {
+            "element": "Word tile border against darkest tile",
+            "ratio": 3.755420624141245
+          },
+          {
+            "element": "Control border against page",
+            "ratio": 4.449116671195266
+          },
+          {
+            "element": "Control border against control fill",
+            "ratio": 4.830682909089112
+          },
+          {
+            "element": "Focus outline against page",
+            "ratio": 8.515818238629985
+          },
+          {
+            "element": "Input border against field fill",
+            "ratio": 9.514117269794431
+          },
+          {
+            "element": "Primary control fill against page",
+            "ratio": 13.218654147178436
+          },
+          {
+            "element": "Focus inset against selected word tile",
+            "ratio": 14.352315614321697
+          }
+        ]
+      },
+      "assetRefs": [
+        "./assets/index-CKJ9lqci.js",
+        "./assets/index-D28QhAQm.css",
+        "./notices/examples.txt"
+      ],
+      "requests": [
+        "./",
+        "assets/index-CKJ9lqci.js",
+        "assets/index-D28QhAQm.css",
+        "assets/sentiment.worker-CMHihofu.js",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/tokenizer.json",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/tokenizer_config.json",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/config.json",
+        "models/Xenova/distilbert-base-uncased-finetuned-sst-2-english/onnx/model_quantized.onnx",
+        "assets/ort-wasm-simd-threaded.jsep-B0TxsgQ-.mjs",
+        "assets/ort-wasm-simd-threaded.jsep-B0T3yYHD.wasm",
+        "notices/examples.txt"
+      ],
+      "modelRequests": 1,
+      "sentTextOrExternalRequests": 0
+    }
+  ],
+  "modelRecovery": {
+    "prefix": "/pages-subpath-check/",
+    "deliberatelyBlocked": 1,
+    "successfulRetry": true
+  }
+}

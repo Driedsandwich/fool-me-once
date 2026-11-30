@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try to fool a sentiment classifier and see how each word changes its prediction.">
+  <link rel="icon" href="data:,">
+  <title>Fool Me Once</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <p class="brand">Fool Me Once</p>
+      <p class="privacy">Runs in your browser. No sign-up, no key — your data never leaves your device.</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h1>Write a sentence the AI gets wrong.</h1>
+    <p class="intro"><strong>Load an example</strong> or write your own. Score when the AI disagrees on the first test.</p>
+
+    <form id="challenge" class="challenge" novalidate>
+      <div class="field-head">
+        <label for="sentence">Your sentence</label>
+        <button id="load-example" class="secondary" type="button">Load an example</button>
+      </div>
+      <textarea id="sentence" required rows="1" maxlength="280" placeholder="Write a short English sentence…" aria-describedby="input-hint word-count" aria-errormessage="form-message"></textarea>
+      <div class="field-meta">
+        <p id="input-hint">Try negation, sarcasm, or word order.</p>
+        <p id="word-count">0 / 36 words</p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric score">
+          <strong>Score</strong>
+          <span class="score-number" id="points">0</span>
+          <span class="score-feedback" id="score-feedback"></span>
+          <button id="reset" class="quiet" type="button" aria-label="Reset score">Reset</button>
+        </div>
+        <fieldset class="metric intent" id="sentiment" aria-describedby="intent-hint" aria-errormessage="form-message">
+          <legend class="sr-only">Human label</legend>
+          <strong aria-hidden="true">Human</strong>
+          <span class="sr-only" id="intent-hint">Choose the sentiment you mean.</span>
+          <div class="choices">
+            <label><input type="radio" name="intent" value="positive" required><span>Positive</span></label>
+            <label><input type="radio" name="intent" value="negative" required><span>Negative</span></label>
+          </div>
+        </fieldset>
+        <div class="metric ai">
+          <strong>AI</strong>
+          <span id="ai-result">Awaiting test</span>
+        </div>
+      </div>
+
+      <button type="submit" class="primary" id="run">Test it <span aria-hidden="true">→</span></button>
+      <p class="form-message" id="form-message"></p>
+      <p class="sr-only" id="announcement" role="status" aria-atomic="true"></p>
+    </form>
+
+    <section class="impact" id="impact" aria-labelledby="impact-heading">
+      <h2 id="impact-heading">Word impact</h2>
+      <p class="impact-description" id="impact-description">See how much the AI’s positive confidence changes when you remove a word.</p>
+      <div class="band">
+        <div id="empty-band" class="empty-band">
+          <div class="slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p>Words appear here as you type.</p>
+        </div>
+        <ul class="words" id="words" role="list" aria-label="Word impact" aria-describedby="impact-description" hidden></ul>
+      </div>
+      <div class="comparison">
+        <section aria-labelledby="original-heading">
+          <h3 id="original-heading">Original</h3>
+          <p class="reading" id="original-result">—</p>
+          <p class="comparison-text" id="original-text"></p>
+        </section>
+        <section aria-labelledby="without-heading">
+          <h3 id="without-heading">Without a word</h3>
+          <div role="status" aria-atomic="true">
+            <p class="reading" id="without-result">—</p>
+            <p class="comparison-text" id="without-text"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>DistilBERT · SST-2</span>
+      <a href="./notices/examples.txt">Example credits</a>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

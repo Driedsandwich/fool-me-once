@@ -1,0 +1,15 @@
+Fool Me Once includes published evaluation examples.
+
+CheckList
+Marco Tulio Ribeiro, Tongshuang Wu, Carlos Guestrin, and Sameer Singh (2020).
+"Beyond Accuracy: Behavioral Testing of NLP Models with CheckList."
+https://aclanthology.org/2020.acl-main.442/
+Released under the MIT license. See checklist.txt.
+The app shows selected examples and maps binary sentiment labels to English.
+
+BESSTIE
+Dipankar Srirag, Aditya Joshi, Jordan Painter, and Diptesh Kanojia (2025).
+"BESSTIE: A Benchmark for Sentiment and Sarcasm Classification for Varieties of English."
+https://huggingface.co/datasets/unswnlporg/BESSTIE
+Released under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+The app shows a selected validation example with its published sentiment.
