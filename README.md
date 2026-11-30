@@ -54,6 +54,7 @@ This project was built with AI tools. The AI-generated parts are:
 
 - Code, evaluation scripts, browser checks and this README: written by OpenAI Codex (GPT-6.2 Sol) running as a coding agent.
 - Planning, the design of the tests against non-AI baselines, and review of the results: Claude (Anthropic) agents.
+- Interface mock-ups used to choose the layout and colours: generated with Codex's image tool.
 - The project idea was chosen from candidates proposed by several AI models (Claude, GPT, Grok and Gemini) and ranked against the hackathon's published judging criteria.
 
 Pre-existing components are the models, datasets and libraries listed under Sources and licenses. Everything else in this repository was written during AI OpenBuild, starting on 30 November 2026.
