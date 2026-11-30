@@ -2,39 +2,42 @@
 
 Fool Me Once is a browser game about the limits of sentiment classification. Choose the sentiment you mean and earn a point when the AI disagrees on the first test of a sentence.
 
-## Try it
+## How to try it
 
-Open the published `/fool-me-once/` page. To try the included build locally, run `python3 -m http.server --bind 127.0.0.1 8000` from the repository root and open `http://127.0.0.1:8000/`.
+1. On a computer, open [Fool Me Once](https://driedsandwich.github.io/fool-me-once/) in Chrome or Edge.
+2. Select **Load an example** to enter “I would never say I enjoy this crew.” Choose **Negative**, the published human label, and select **Test it**.
+3. The AI shows **Positive 99.6%** and you earn one point. Select **say** in **Word impact** to see **Negative 94.2%** for the edited sentence, a drop of **93.7 percentage points** in the positive score.
 
-1. Select **Load an example** to enter “I would never say I enjoy this crew.”
-2. Choose the published human label, **Negative**, and select **Test it**. The AI returns **Positive 99.6%**, so the score increases by one.
-3. In **Word impact**, select **say**. The edited sentence returns **Negative 94.2%**, a **−93.7 percentage point** change in the positive score. Darker unselected tiles indicate larger changes in either direction.
+The first test loads 67.6 MB of model weights. One recorded cold browser run took 4.743 s over local HTTP. [Timing record](./evidence/core-summary.json)
 
-Use **Tab** to move between controls, **Space** or **Enter** to activate a button, and the arrow keys to move between the two human labels. [Desktop example](./screens/desktop-result.png) · [Mobile example](./screens/mobile-result.png)
+Darker unselected tiles indicate larger changes in either direction. Use **Tab** to move between controls, **Space** or **Enter** to activate a button, and the arrow keys to move between the two human labels. [Desktop example](./screens/desktop-result.png) · [Mobile example](./screens/mobile-result.png)
 
 ## Model and recorded results
 
 The browser runs Xenova’s q8 ONNX export of **DistilBERT fine-tuned on SST-2** at revision `8f7d837`. The tokenizer, the 67,581,197-byte weights, and the WebAssembly runtime are served from the same repository path. The worker runs inference on the original sentence and each one-word deletion.
 
-The benchmark values and timings below are from the previous core run. This release verified the published example in the browser. [Recorded core summary](./evidence/core-summary.json) · [Benchmark counts](./evidence/core-evaluation-results.json)
-
-| Measurement | Recorded core result |
+| Measurement | Recorded result |
 | --- | --- |
-| UCI binary sentiment accuracy with DistilBERT | `0.9253333333333333` (2,776/3,000) |
-| UCI accuracy with the VADER sign-count baseline | `0.6993333333333334` (2,098/3,000) |
+| UCI binary sentiment accuracy with DistilBERT | 92.5% (2,776/3,000) |
+| UCI accuracy with the VADER sign-count baseline | 69.9% (2,098/3,000) |
 | Accuracy difference | +22.60 percentage points |
 | Negation error rate | 1.67% (10/600) |
-| Sarcasm error rate | 17.71% (31/175) |
+| BESSTIE sarcasm error rate | 17.71% (31/175) |
+| BESSTIE non-sarcastic error rate | 16.02% (166/1,036) |
+| BESSTIE matched non-sarcastic error rate | 11.98% (error count and denominator unrecorded) |
 | Word-order error rate | 30.83% (185/600) |
-| Core browser timings, cold and warm | 4.743 s and 0.363 s |
+| Browser timings, cold and warm | 4.743 s and 0.363 s |
 
-## Limits and verification
+The error rate on sarcastic text was about 1.7 percentage points higher than on the full non-sarcastic set and 5.7 points higher than in the matched comparison. [Benchmark counts](./evidence/core-evaluation-results.json) · [Timing record](./evidence/core-summary.json)
+
+## Limitations
 
 - English input is limited to 36 words and 280 characters. The two softmax scores express the model’s confidence between its two labels. Players supply the human label, and removing a word can change both grammar and sentiment.
 - UCI reviews are balanced and selected for clear polarity. Potential overlap between IMDb text and SST-2 training data is unknown. The VADER baseline uses one vote per matching word with positive tie-breaking.
-- The negation and word-order rates cover selected CheckList templates. The BESSTIE sarcasm slice has 4 positive and 171 negative gold labels. The classifier sees the text alone.
-- The benchmark timings come from one cold and one warm run on an Intel N100 in Chromium 156.0.8078.4 over local HTTP, with one WASM thread. Initial load time depends on the connection and device. The previous UI run’s single-process evaluation was interrupted with exit code 143. Its bounded replays reproduced all 5,411 archived rows.
-- Headless Chromium 156.0.8078.4 passed the keyboard flow at 1440 × 900 and 390 × 844 under a local `/fool-me-once/` mount. It made zero external requests or requests carrying input. The smallest contrast ratio for sampled on-screen text was 5.86:1. Text at the darkest tile color measured 5.67:1, and the smallest sampled non-text ratio was 3.65:1. Live Pages, physical phones, other browsers, and spoken screen-reader output were outside these checks. [Verification report](./evidence/ui-verification.json) · [W3C text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- The negation and word-order rates cover selected CheckList templates. The BESSTIE sarcasm slice has 4 positive and 171 negative gold labels. The classifier sees the text alone. The method used to produce the matched comparison could not be verified from the benchmark record.
+- The benchmark timings come from one cold and one warm run on an Intel N100 in Chromium 156.0.8078.4 over local HTTP, with one WASM thread. Initial load time depends on the connection and device.
+- The benchmark records contain aggregate results. A full row-by-row replay could not be verified from this repository.
+- Headless Chromium 156.0.8078.4 passed the keyboard flow at 1440 × 900 and 390 × 844 under a local `/fool-me-once/` mount. It made zero external requests or requests carrying input. The smallest contrast ratio for sampled on-screen text was 5.86:1. Text at the darkest tile color measured 5.67:1, and the smallest sampled non-text ratio was 3.65:1. Blocking the first weights request produced **Test failed**, and the retry succeeded. Live Pages, physical phones, other browsers, and spoken screen-reader output were outside these checks. [Verification report](./evidence/ui-verification.json) · [W3C text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 
 ## Sources and licenses
 
@@ -45,23 +48,31 @@ The benchmark values and timings below are from the previous core run. This rele
 
 License: to be added
 
-## AI disclosure
+## Built with AI
 
-OpenAI Codex wrote the interface markup, stylesheet, interaction code, Playwright verification script, and documentation. For this release it applied the supplied Blue Amber palette, prepared the static package, extended the verification script, and updated this README. The model, tokenizer, inference worker, example data, and benchmark measurements came from the previous core.
+This project was built with AI tools. The AI-generated parts are:
 
-## Publish or rebuild
+- Code, evaluation scripts, browser checks and this README: written by OpenAI Codex (GPT-6.2 Sol) running as a coding agent.
+- Planning, the design of the tests against non-AI baselines, and review of the results: Claude (Anthropic) agents.
+- The project idea was chosen from candidates proposed by several AI models (Claude, GPT, Grok and Gemini) and ranked against the hackathon's published judging criteria.
 
-Place these files, including `.nojekyll`, at the root of the public `fool-me-once` repository and push with Git. In **Settings → Pages**, choose **Deploy from a branch**, then select the branch and **/ (root)**. Open `/fool-me-once/` on the resulting project site. The bundled weights exceed GitHub’s browser upload limit but fit its Git file limit. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) · [Pages size limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Package measurements](./summary.json)
+Pre-existing components are the models, datasets and libraries listed under Sources and licenses. Everything else in this repository was written during AI OpenBuild, starting on 30 November 2026.
 
-The checked-in production build is ready to serve. To rebuild it in `source/dist/` with Node.js 22 or newer, run the following from the repository root.
+## Reproduce locally
+
+Serve the site from the repository root, then open `http://127.0.0.1:8765/`.
+
+```sh
+python3 -m http.server --bind 127.0.0.1 8765
+```
+
+Run the browser checks from the repository root with Node.js 22 or later. The check refreshes the screenshots in `screens/`.
 
 ```sh
 cd source
-mkdir -p public
-cp -R ../models ../notices public/
-cp ../.nojekyll public/
 npm ci --ignore-scripts --no-audit --no-fund
-npm run build
+npx playwright install chromium
+npm run --silent verify:ui
 ```
 
-Install a browser with `npx playwright install chromium`, or set `CHROMIUM_EXECUTABLE_PATH` to a local Chromium executable. From `source/`, run `npm run --silent verify:ui` to test the committed site and refresh the screenshots, or pass `-- dist` to test a rebuilt candidate.
+If Chromium is already installed, set `CHROMIUM_EXECUTABLE_PATH` to its executable and skip the browser installation command.
