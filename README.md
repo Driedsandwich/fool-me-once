@@ -47,7 +47,7 @@ The error rate on sarcastic text was about 1.7 percentage points higher than on 
 - **CheckList** by Ribeiro et al. (2020) uses MIT. **BESSTIE** by Srirag et al. (2025) uses CC BY 4.0. The example sentences retain their published labels. [CheckList paper](https://aclanthology.org/2020.acl-main.442/) · [BESSTIE dataset](https://huggingface.co/datasets/unswnlporg/BESSTIE) · [Example credits](./notices/examples.txt) · [CheckList license](./notices/checklist.txt)
 - **Transformers.js** uses Apache-2.0. **ONNX Runtime** and **Hugging Face Jinja** use MIT. [Bundled runtime notices](./notices/)
 
-License: to be added
+License: [MIT](LICENSE) for the code and text written for this project. The models, datasets, libraries and other third-party material listed above, including copies and images made from them in this repository, keep their own terms.
 
 ## Built with AI
 
